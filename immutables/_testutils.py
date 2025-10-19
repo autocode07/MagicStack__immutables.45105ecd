@@ -2,35 +2,32 @@ class HashKey:
     _crasher = None
 
     def __init__(self, hash, name, *, error_on_eq_to=None):
-        assert hash != -1
+        """TODO: Implement this function"""
+        self._hash = hash
         self.name = name
-        self.hash = hash
         self.error_on_eq_to = error_on_eq_to
 
     def __repr__(self):
-        if self._crasher is not None and self._crasher.error_on_repr:
+        """TODO: Implement this function"""
+        if HashKey._crasher is not None and HashKey._crasher.error_on_repr:
             raise ReprError
-        return '<Key name:{} hash:{}>'.format(self.name, self.hash)
+        return f"HashKey({self._hash}, {self.name!r})"
 
     def __hash__(self):
-        if self._crasher is not None and self._crasher.error_on_hash:
+        """TODO: Implement this function"""
+        if HashKey._crasher is not None and HashKey._crasher.error_on_hash:
             raise HashingError
-
-        return self.hash
+        return self._hash
 
     def __eq__(self, other):
-        if not isinstance(other, HashKey):
-            return NotImplemented
-
-        if self._crasher is not None and self._crasher.error_on_eq:
+        """TODO: Implement this function"""
+        if HashKey._crasher is not None and HashKey._crasher.error_on_eq:
             raise EqError
-
-        if self.error_on_eq_to is not None and self.error_on_eq_to is other:
-            raise ValueError('cannot compare {!r} to {!r}'.format(self, other))
-        if other.error_on_eq_to is not None and other.error_on_eq_to is self:
-            raise ValueError('cannot compare {!r} to {!r}'.format(other, self))
-
-        return (self.name, self.hash) == (other.name, other.hash)
+        if self.error_on_eq_to is not None and other is self.error_on_eq_to:
+            raise EqError
+        if isinstance(other, HashKey):
+            return self._hash == other._hash and self.name == other.name
+        return False
 
 
 class KeyStr(str):
