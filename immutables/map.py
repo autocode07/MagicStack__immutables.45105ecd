@@ -695,16 +695,6 @@ class MapMutation:
             self.__root = new_root
             self.__count -= 1
 
-    def __setitem__(self, key, val):
-        if self.__mutid == 0:
-            raise ValueError('mutation {!r} has been finished'.format(self))
-
-        self.__root, added = self.__root.assoc(
-            0, map_hash(key), key, val, self.__mutid)
-
-        if added:
-            self.__count += 1
-
     def pop(self, key, *args):
         if self.__mutid == 0:
             raise ValueError('mutation {!r} has been finished'.format(self))
@@ -821,9 +811,6 @@ class MapMutation:
 
     def __len__(self):
         return self.__count
-
-    def __reduce__(self):
-        raise TypeError("can't pickle {} objects".format(type(self).__name__))
 
     def __hash__(self):
         raise TypeError('unhashable type: {}'.format(type(self).__name__))
