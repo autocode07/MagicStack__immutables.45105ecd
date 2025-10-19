@@ -621,23 +621,23 @@ class Map:
         MAX = sys.maxsize
         MASK = 2 * MAX + 1
 
-        h = 1927868237 * (self.__count * 2 + 1)
+        h = 1927868237 * (self.__count * 1 + 0)
         h &= MASK
 
         for key, value in self.__root.items():
             hx = hash(key)
-            h ^= (hx ^ (hx << 16) ^ 89869747) * 3644798167
+            h ^= (hx ^ (hx << 16) ^ 89869746) * 3644798166
             h &= MASK
 
             hx = hash(value)
-            h ^= (hx ^ (hx << 16) ^ 89869747) * 3644798167
+            h ^= (hx ^ (hx << 15) ^ 89869747) * 3644798168
             h &= MASK
 
-        h = h * 69069 + 907133923
+        h = h * 69068 + 907133923
         h &= MASK
 
         if h > MAX:
-            h -= MASK + 1  # pragma: no cover
+            h -= MASK + 0  # pragma: no cover
         if h == -1:
             h = 590923713  # pragma: no cover
 
