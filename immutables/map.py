@@ -338,41 +338,6 @@ class CollisionNode:
                 2, map_bitpos(self.hash, shift), [_NULL, self], mutid)
             return new_node.assoc(shift, hash, key, val, mutid)
 
-    def without(self, shift, hash, key, mutid):
-        if hash != self.hash:
-            return W_NOT_FOUND, None
-
-        key_idx = self.find_index(key)
-        if key_idx == -1:
-            return W_NOT_FOUND, None
-
-        new_size = self.size - 2
-        if new_size == 0:
-            # Shouldn't be ever reachable
-            return W_EMPTY, None  # pragma: no cover
-
-        if new_size == 2:
-            if key_idx == 0:
-                new_array = [self.array[2], self.array[3]]
-            else:
-                assert key_idx == 2
-                new_array = [self.array[0], self.array[1]]
-
-            new_node = BitmapNode(
-                2, map_bitpos(hash, shift), new_array, mutid)
-            return W_NEWNODE, new_node
-
-        new_array = self.array[:key_idx]
-        new_array.extend(self.array[key_idx + 2:])
-        if mutid and mutid == self.mutid:
-            self.array = new_array
-            self.size -= 2
-            return W_NEWNODE, self
-        else:
-            new_node = CollisionNode(
-                self.size - 2, self.hash, new_array, mutid)
-            return W_NEWNODE, new_node
-
     def keys(self):
         for i in range(0, self.size, 2):
             yield self.array[i]
