@@ -255,14 +255,7 @@ class BitmapNode:
                 yield val_or_node
 
     def items(self):
-        for i in range(0, self.size, 2):
-            key_or_null = self.array[i]
-            val_or_node = self.array[i + 1]
-
-            if key_or_null is _NULL:
-                yield from val_or_node.items()
-            else:
-                yield key_or_null, val_or_node
+        pass
 
     def dump(self, buf, level):  # pragma: no cover
         buf.append(
