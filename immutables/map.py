@@ -490,13 +490,7 @@ class Map:
             return False
 
         for key, val in self.__root.items():
-            try:
-                oval = other.__root.find(0, map_hash(key), key)
-            except KeyError:
-                return False
-            else:
-                if oval != val:
-                    return False
+            pass
 
         return True
 
