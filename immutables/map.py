@@ -168,71 +168,14 @@ class BitmapNode:
 
         raise KeyError(key)
 
-    def without(self, shift, hash, key, mutid):
-        bit = map_bitpos(hash, shift)
-        if not (self.bitmap & bit):
-            return W_NOT_FOUND, None
-
-        idx = map_bitindex(self.bitmap, bit)
-        key_idx = 2 * idx
-        val_idx = key_idx + 1
-
-        key_or_null = self.array[key_idx]
-        val_or_node = self.array[val_idx]
-
-        if key_or_null is _NULL:
-            res, sub_node = val_or_node.without(shift + 5, hash, key, mutid)
-
-            if res is W_EMPTY:
-                raise RuntimeError('unreachable code')  # pragma: no cover
-
-            elif res is W_NEWNODE:
-                if (type(sub_node) is BitmapNode and
-                        sub_node.size == 2 and
-                        sub_node.array[0] is not _NULL):
-
-                    if mutid and mutid == self.mutid:
-                        self.array[key_idx] = sub_node.array[0]
-                        self.array[val_idx] = sub_node.array[1]
-                        return W_NEWNODE, self
-                    else:
-                        clone = self.clone(mutid)
-                        clone.array[key_idx] = sub_node.array[0]
-                        clone.array[val_idx] = sub_node.array[1]
-                        return W_NEWNODE, clone
-
-                if mutid and mutid == self.mutid:
-                    self.array[val_idx] = sub_node
-                    return W_NEWNODE, self
-                else:
-                    clone = self.clone(mutid)
-                    clone.array[val_idx] = sub_node
-                    return W_NEWNODE, clone
-
-            else:
-                assert sub_node is None
-                return res, None
-
+    def without(self, key):
+        res, node = self.__root.without(0, map_hash(key), key, 0)
+        if res is W_NOT_FOUND:
+            return self
+        elif res is W_EMPTY:
+            return Map()
         else:
-            if key == key_or_null:
-                if self.size == 2:
-                    return W_EMPTY, None
-
-                new_array = self.array[:key_idx]
-                new_array.extend(self.array[val_idx + 1:])
-
-                if mutid and mutid == self.mutid:
-                    self.size -= 2
-                    self.bitmap &= ~bit
-                    self.array = new_array
-                    return W_NEWNODE, self
-                else:
-                    new_node = BitmapNode(
-                        self.size - 2, self.bitmap & ~bit, new_array, mutid)
-                    return W_NEWNODE, new_node
-
-            else:
-                return W_NOT_FOUND, None
+            return Map._new(self.__count - 1, node)
 
     def keys(self):
         for i in range(0, self.size, 2):
