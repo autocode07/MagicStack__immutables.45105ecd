@@ -305,6 +305,10 @@ class CollisionNode:
 
     def assoc(self, shift, hash, key, val, mutid):
         if hash == self.hash:
+            new_node = BitmapNode(
+                2, map_bitpos(self.hash, shift), [_NULL, self], mutid)
+            return new_node.assoc(shift, hash, key, val, mutid)
+        else:
             key_idx = self.find_index(key)
 
             if key_idx == -1:
@@ -332,11 +336,6 @@ class CollisionNode:
                 new_array = self.array.copy()
                 new_array[val_idx] = val
                 return CollisionNode(self.size, hash, new_array, mutid), False
-
-        else:
-            new_node = BitmapNode(
-                2, map_bitpos(self.hash, shift), [_NULL, self], mutid)
-            return new_node.assoc(shift, hash, key, val, mutid)
 
     def without(self, shift, hash, key, mutid):
         if hash != self.hash:
