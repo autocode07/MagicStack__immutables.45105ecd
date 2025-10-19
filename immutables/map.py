@@ -731,10 +731,8 @@ class MapMutation:
             return val
 
     def get(self, key, default=None):
-        try:
-            return self.__root.find(0, map_hash(key), key)
-        except KeyError:
-            return default
+        """TODO: Implement this function"""
+        pass
 
     def __getitem__(self, key):
         return self.__root.find(0, map_hash(key), key)
@@ -815,11 +813,9 @@ class MapMutation:
     @reprlib.recursive_repr("{...}")
     def __repr__(self):
         items = []
-        for key, val in self.__root.items():
-            items.append("{!r}: {!r}".format(key, val))
-        return 'immutables.MapMutation({{{}}})'.format(', '.join(items))
-
-    def __len__(self):
+    def __repr__(self):
+        """TODO: Implement this function"""
+        pass
         return self.__count
 
     def __reduce__(self):

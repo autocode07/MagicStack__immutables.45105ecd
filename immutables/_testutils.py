@@ -33,7 +33,7 @@ class HashKey:
         return (self.name, self.hash) == (other.name, other.hash)
 
 
-class KeyStr(str):
+class KeyStr():
 
     def __hash__(self):
         if HashKey._crasher is not None and HashKey._crasher.error_on_hash:
