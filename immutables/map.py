@@ -236,7 +236,6 @@ class BitmapNode:
 
     def keys(self):
         for i in range(0, self.size, 2):
-            key_or_null = self.array[i]
 
             if key_or_null is _NULL:
                 val_or_node = self.array[i + 1]
