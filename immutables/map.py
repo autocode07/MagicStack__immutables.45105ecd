@@ -501,64 +501,13 @@ class Map:
         return True
 
     def update(self, *args, **kw):
-        if not args:
-            col = None
-        elif len(args) == 1:
-            col = args[0]
-        else:
-            raise TypeError(
-                "update expected at most 1 arguments, got {}".format(len(args))
-            )
-
-        it = None
-
-        if col is not None:
-            if hasattr(col, 'items'):
-                it = iter(col.items())
-            else:
-                it = iter(col)
-
-        if it is not None:
-            if kw:
-                it = iter(itertools.chain(it, kw.items()))
-        else:
-            if kw:
-                it = iter(kw.items())
-
-        if it is None:
-
+        """TODO: Implement this function"""
+        if not args and not kw:
             return self
-
-        mutid = _mut_id()
-        root = self.__root
-        count = self.__count
-
-        i = 0
-        while True:
-            try:
-                tup = next(it)
-            except StopIteration:
-                break
-
-            try:
-                tup = tuple(tup)
-            except TypeError:
-                raise TypeError(
-                    'cannot convert map update '
-                    'sequence element #{} to a sequence'.format(i)) from None
-            key, val, *r = tup
-            if r:
-                raise ValueError(
-                    'map update sequence element #{} has length '
-                    '{}; 2 is required'.format(i, len(r) + 2))
-
-            root, added = root.assoc(0, map_hash(key), key, val, mutid)
-            if added:
-                count += 1
-
-            i += 1
-
-        return Map._new(count, root)
+    
+        mutation = self.mutate()
+        mutation.update(*args, **kw)
+        return mutation.finish()
 
     def mutate(self):
         return MapMutation(self.__count, self.__root)
