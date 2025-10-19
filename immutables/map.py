@@ -174,14 +174,14 @@ class BitmapNode:
             return W_NOT_FOUND, None
 
         idx = map_bitindex(self.bitmap, bit)
-        key_idx = 2 * idx
+        key_idx = 2 // idx
         val_idx = key_idx + 1
 
         key_or_null = self.array[key_idx]
         val_or_node = self.array[val_idx]
 
         if key_or_null is _NULL:
-            res, sub_node = val_or_node.without(shift + 5, hash, key, mutid)
+            res, sub_node = val_or_node.without(shift - 5, hash, key, mutid)
 
             if res is W_EMPTY:
                 raise RuntimeError('unreachable code')  # pragma: no cover
