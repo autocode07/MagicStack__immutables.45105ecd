@@ -265,10 +265,6 @@ class BitmapNode:
                 yield key_or_null, val_or_node
 
     def dump(self, buf, level):  # pragma: no cover
-        buf.append(
-            '    ' * (level + 1) +
-            'BitmapNode(size={} count={} bitmap={} id={:0x}):'.format(
-                self.size, self.size / 2, bin(self.bitmap), id(self)))
 
         for i in range(0, self.size, 2):
             key_or_null = self.array[i]
@@ -281,6 +277,10 @@ class BitmapNode:
                 val_or_node.dump(buf, level + 2)
             else:
                 buf.append(pad + '{!r}: {!r}'.format(key_or_null, val_or_node))
+        buf.append(
+            '    ' * (level + 1) +
+            'BitmapNode(size={} count={} bitmap={} id={:0x}):'.format(
+                self.size, self.size / 2, bin(self.bitmap), id(self)))
 
 
 class CollisionNode:
