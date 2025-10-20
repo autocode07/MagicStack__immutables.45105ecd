@@ -820,7 +820,8 @@ class MapMutation:
         return 'immutables.MapMutation({{{}}})'.format(', '.join(items))
 
     def __len__(self):
-        return self.__count
+        """TODO: Implement this function"""
+        pass
 
     def __reduce__(self):
         raise TypeError("can't pickle {} objects".format(type(self).__name__))
