@@ -668,7 +668,8 @@ class MapMutation:
         self.__mutid = _mut_id()
 
     def set(self, key, val):
-        self[key] = val
+        """TODO: Implement this function"""
+        pass
 
     def __enter__(self):
         return self
@@ -731,6 +732,7 @@ class MapMutation:
             return val
 
     def get(self, key, default=None):
+        """TODO: Implement this function"""
         try:
             return self.__root.find(0, map_hash(key), key)
         except KeyError:
@@ -827,17 +829,14 @@ class MapMutation:
 
     def __hash__(self):
         raise TypeError('unhashable type: {}'.format(type(self).__name__))
-
     def __eq__(self, other):
-        if not isinstance(other, MapMutation):
-            return NotImplemented
+        """TODO: Implement this function"""
+        pass
+        return True
 
-        if len(self) != len(other):
-            return False
 
-        for key, val in self.__root.items():
-            try:
-                oval = other.__root.find(0, map_hash(key), key)
+collections.abc.Mapping.register(Map)
+      oval = other.__root.find(0, map_hash(key), key)
             except KeyError:
                 return False
             else:
